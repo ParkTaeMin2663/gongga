@@ -36,6 +36,12 @@ public class Floor2Event : MonoBehaviour
     public float sensorInterval = 0.7f;
     [Tooltip("센서등이 켜질 때 딸깍 소리 (없어도 됨). 소리 파일을 드래그")]
     public AudioClip sensorClickClip;
+    [Tooltip("마지막 센서등이 켜지는 순간 한 번 나는 충격음 (Assets/Audio/Stingers). 비워 두면 안 난다")]
+    public AudioClip revealStinger;
+    [Tooltip("충격음 크기 (0~1)")]
+    public float revealStingerVolume = 1f;
+    [Tooltip("충격음을 마지막 센서등보다 몇 초 먼저 틀지. 쾅 소리가 소리 파일의 몇 초에 있는지 적는다 (stinger_riser_hit = 1.6, 나머지 = 0)")]
+    public float revealStingerLead = 0f;
 
     [Header("2층 괴물 (Monster 프리팹 사본)")]
     [Tooltip("2층용 Monster 사본(Monster_2F)을 드래그. 처음엔 꺼 둔다(체크 해제). 순찰 지점·Patrol Once·Pause 설정은 그 괴물의 MonsterAI에서")]
@@ -218,6 +224,7 @@ public class Floor2Event : MonoBehaviour
         }
         yield return new WaitForSeconds(this.waitBeforeLights);
 
+        this.StartCoroutine(this.StingerRoutine());
         for (int i = 0; i < this.sensorLights.Length; i++)
         {
             if (this.sensorLights[i] == null)
@@ -250,6 +257,17 @@ public class Floor2Event : MonoBehaviour
             this.silhouette.gameObject.SetActive(false);
         }
         yield return this.StartCoroutine(this.HideRoutine());
+    }
+
+    private IEnumerator StingerRoutine()
+    {
+        if (this.revealStinger == null || this.player == null || this.sensorLights.Length == 0)
+        {
+            yield break;
+        }
+        float lastLightTime = (this.sensorLights.Length - 1) * this.sensorInterval;
+        yield return new WaitForSeconds(Mathf.Max(0f, lastLightTime - this.revealStingerLead));
+        AudioSource.PlayClipAtPoint(this.revealStinger, this.player.position + Vector3.up * 1.6f, this.revealStingerVolume);
     }
 
     private IEnumerator HideRoutine()

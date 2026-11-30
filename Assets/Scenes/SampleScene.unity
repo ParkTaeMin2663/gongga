@@ -6899,6 +6899,9 @@ MonoBehaviour:
   - {fileID: 1459689441}
   sensorInterval: 0.7
   sensorClickClip: {fileID: 8300000, guid: 0f5725a336bb66847a6305a62231f366, type: 3}
+  revealStinger: {fileID: 8300000, guid: f7b85076b265536429085cdd7ad20edf, type: 3}
+  revealStingerVolume: 2
+  revealStingerLead: 1.6
   monster: {fileID: 767411940}
   monsterBashesDoors: 1
   silhouette: {fileID: 0}
