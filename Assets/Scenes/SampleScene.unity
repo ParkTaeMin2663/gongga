@@ -16974,6 +16974,7 @@ MonoBehaviour:
   - {fileID: 110418403}
   noiseLoudness: 12
   chaseMusicUntilEnd: 1
+  alwaysSprintAfter: 0
   exitDoorName: Door_Exit
   exitLockedMessage: "\uBE44\uC0C1\uAD6C\uAC00 \uC7A0\uACA8 \uC788\uB2E4. \uC544\uC9C1
     \uB098\uAC08 \uC218 \uC5C6\uB2E4"

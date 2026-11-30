@@ -46,6 +46,8 @@ public class BrotherEncounter : MonoBehaviour
     public float noiseLoudness = 40f;
     [Tooltip("(11/24) 체크하면 추격이 시작될 때부터 엔딩까지 쫓기는 음악(TensionMusic 추격 음악)이 계속 나온다. 괴물이 잠깐 놓쳐도 안 꺼짐")]
     public bool chaseMusicUntilEnd = true;
+    [Tooltip("체크하면 추격이 시작될 때부터 플레이어가 Shift를 안 눌러도 항상 달린다")]
+    public bool alwaysSprintAfter = true;
 
     [Header("비상구 잠금 (11/25)")]
     [Tooltip("동생을 만나기 전에는 잠가 두고, 추격이 시작될 때 여는 문의 이름 (씬의 비상구 문). 비워 두면 안 잠금")]
@@ -214,6 +216,10 @@ public class BrotherEncounter : MonoBehaviour
             {
                 this.activateAfter[i].SetActive(true);
             }
+        }
+        if (this.alwaysSprintAfter && this.playerMovement != null)
+        {
+            this.playerMovement.alwaysSprint = true;
         }
         if (this.chaseMusicUntilEnd && this.player != null)
         {

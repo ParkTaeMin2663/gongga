@@ -38,6 +38,10 @@ public class PlayerMovement : MonoBehaviour
     [Tooltip("달리는 발소리 크기 = 괴물이 듣는 거리(m). 걷기는 괴물에게 들리지 않는다.")]
     public float sprintNoiseLoudness = 6f;
 
+    [Header("항상 달리기")]
+    [Tooltip("체크되면 Shift를 안 눌러도 항상 달린다. 지하에서 동생을 만난 뒤 추격이 시작되면 BrotherEncounter가 켠다")]
+    public bool alwaysSprint = false;
+
     private Rigidbody rb;
     private AudioSource footstepAudio;
     private NoiseSystem noiseSystem;
@@ -95,7 +99,7 @@ public class PlayerMovement : MonoBehaviour
 
         bool isMoving = this.moveInput != Vector2.zero;
         this.IsMoving = isMoving;
-        this.IsSprinting = this.isSprintHeld && isMoving;
+        this.IsSprinting = (this.isSprintHeld || this.alwaysSprint) && isMoving;
 
         float speed = this.IsSprinting ? this.sprintSpeed : this.walkSpeed;
 
